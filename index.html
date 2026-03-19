@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanPro — Productos de Limpieza Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f8f6;
+      --light: #f0efed;
+      --border: #e4e3e0;
+      --text-muted: #9a9893;
+      --text: #2c2b28;
+      --accent: #2c6e49;
+      --accent-light: #d8ede2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 6%;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 0.5rem 1.25rem; border-radius: 6px;
+      background: var(--text); color: var(--white);
+      font-size: 0.875rem; font-weight: 500; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 6% 4rem;
+      background: var(--off-white);
+    }
+    .hero-content { max-width: 560px; }
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 strong { font-weight: 600; }
+    .hero p {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 420px; margin-bottom: 2.5rem; line-height: 1.75;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 0.85rem 2rem; border-radius: 8px;
+      background: var(--accent); color: var(--white);
+      font-size: 0.95rem; font-weight: 500; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary {
+      padding: 0.85rem 2rem; border-radius: 8px;
+      border: 1px solid var(--border); background: transparent;
+      font-size: 0.95rem; font-weight: 500; text-decoration: none; color: var(--text);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--light); }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      padding: 2rem 6%;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .stat-number { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.03em; }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 6%; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 300; letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .section-title strong { font-weight: 600; }
+    .section-desc { color: var(--text-muted); max-width: 480px; line-height: 1.75; }
+
+    /* ── PRODUCTS ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      background: var(--white);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    }
+    .product-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.25rem;
+    }
+    .product-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .product-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── WHY US ── */
+    .why-us { background: var(--off-white); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: center;
+    }
+    .feature-list { display: flex; flex-direction: column; gap: 1.75rem; }
+    .feature-item { display: flex; gap: 1rem; }
+    .feature-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 0.45rem;
+    }
+    .feature-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .feature-item p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+    .why-visual {
+      border-radius: 16px;
+      background: var(--accent);
+      padding: 3rem;
+      color: white;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .why-visual-stat { border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1.5rem; }
+    .why-visual-stat:last-child { border-bottom: none; padding-bottom: 0; }
+    .why-visual-num { font-size: 2.5rem; font-weight: 300; letter-spacing: -0.03em; }
+    .why-visual-txt { font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+    }
+    .testimonial-quote { font-size: 0.9rem; color: var(--text); line-height: 1.7; margin-bottom: 1.25rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent-light); display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 600; color: var(--accent);
+    }
+    .author-name { font-size: 0.85rem; font-weight: 600; }
+    .author-role { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--text); color: var(--white); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact .section-label { color: rgba(255,255,255,0.5); }
+    .contact .section-title { color: var(--white); }
+    .contact .section-desc { color: rgba(255,255,255,0.6); }
+    .contact-info { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .contact-info-item { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .contact-info-item span:first-child { font-size: 1.1rem; }
+    .contact-info-item div { font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 7px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: inherit; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus, .form-group textarea:focus { border-color: rgba(255,255,255,0.35); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      padding: 0.85rem 2rem; border-radius: 8px;
+      background: var(--accent); color: var(--white); border: none;
+      font-family: inherit; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: opacity 0.2s; align-self: flex-start;
+    }
+    .btn-submit:hover { opacity: 0.88; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 6%;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: var(--text);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .why-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#"><span>Clean</span>Pro</a>
+    <ul class="nav-links">
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#testimonios">Clientes</a></li>
+    </ul>
+    <a class="nav-cta" href="#contacto">Contactar</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Limpieza Profesional</span>
+      <h1>Productos que <strong>transforman</strong> cada espacio</h1>
+      <p>Formulaciones de alto rendimiento para empresas, hoteles e industrias que exigen resultados reales. Sin compromiso en calidad.</p>
+      <div class="btn-group">
+        <a class="btn-primary" href="#productos">Ver catálogo</a>
+        <a class="btn-secondary" href="#contacto">Solicitar muestra</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-number">+800</span>
+      <span class="stat-label">Clientes activos</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">12 años</span>
+      <span class="stat-label">En el mercado</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">40+</span>
+      <span class="stat-label">Productos certificados</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">99%</span>
+      <span class="stat-label">Clientes satisfechos</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="productos">
+    <p class="section-label">Catálogo</p>
+    <h2 class="section-title">Líneas de <strong>productos</strong></h2>
+    <p class="section-desc">Cada producto está diseñado para una tarea específica, maximizando eficiencia y reduciendo consumo.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon">🧴</div>
+        <h3>Desengrasantes Industriales</h3>
+        <p>Fórmulas concentradas para remover grasa en cocinas comerciales, maquinaria y superficies de difícil limpieza.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">✨</div>
+        <h3>Brilladores de Pisos</h3>
+        <p>Protección y brillo duradero para mármol, porcelana y cerámica. Formulación neutro-pH compatible con todos los suelos.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🧼</div>
+        <h3>Jabones Bactericidas</h3>
+        <p>Eliminación de bacterias y virus certificada. Ideales para clínicas, restaurantes y zonas de alta concurrencia.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🪟</div>
+        <h3>Limpiadores de Vidrios</h3>
+        <p>Fórmula sin rayas para cristales, ventanas y superficies espejo. Secado rápido sin residuos.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🌿</div>
+        <h3>Línea Eco</h3>
+        <p>Productos biodegradables con igual potencia de limpieza. Empaques reciclables y concentrados para reducir plástico.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🏨</div>
+        <h3>Pack Hotelero</h3>
+        <p>Kit completo para housekeeping: amenities, detergentes, aromatizantes y desinfectantes de superficies blandas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us" id="nosotros">
+    <div class="why-grid">
+      <div>
+        <p class="section-label">¿Por qué nosotros?</p>
+        <h2 class="section-title">Calidad que se <strong>mide</strong></h2>
+        <p class="section-desc">No vendemos promesas. Cada producto tiene ficha técnica, certificación sanitaria y datos reales de eficacia.</p>
+        <div class="feature-list" style="margin-top: 2.5rem;">
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Laboratorio propio</h4>
+              <p>Formulamos y controlamos cada lote internamente. Sin intermediarios, sin variaciones.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Certificaciones vigentes</h4>
+              <p>Todos los productos cuentan con registro sanitario, fichas de seguridad MSDS y certificado ISO.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Despacho en 24h</h4>
+              <p>Stock permanente y logística propia para entregas rápidas a nivel nacional.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Asesoría técnica incluida</h4>
+              <p>Un especialista te ayuda a elegir el producto correcto y la dilución adecuada para tu caso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="why-visual-stat">
+          <div class="why-visual-num">+40</div>
+          <div class="why-visual-txt">Fórmulas desarrolladas en laboratorio propio</div>
+        </div>
+        <div class="why-visual-stat">
+          <div class="why-visual-num">ISO 9001</div>
+          <div class="why-visual-txt">Certificación de calidad en procesos de producción</div>
+        </div>
+        <div class="why-visual-stat">
+          <div class="why-visual-num">24h</div>
+          <div class="why-visual-txt">Tiempo de entrega promedio a nivel nacional</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonios">
+    <p class="section-label">Testimonios</p>
+    <h2 class="section-title">Lo que dicen nuestros <strong>clientes</strong></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Llevamos 3 años usando CleanPro en nuestras cocinas industriales. La diferencia con otros proveedores es notable — menor consumo y mejores resultados."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RM</div>
+          <div>
+            <div class="author-name">Roberto Martínez</div>
+            <div class="author-role">Jefe de Operaciones, Grupo Hotelero Solano</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"La línea bactericida cumplió todos los estándares de nuestra clínica. El equipo técnico de CleanPro nos asesoró en protocolos de desinfección desde el inicio."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LP</div>
+          <div>
+            <div class="author-name">Lic. Laura Peña</div>
+            <div class="author-role">Directora, Clínica Santa Elena</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Redujimos el presupuesto de limpieza un 30% al cambiar a los concentrados. Mismo resultado, menos producto. Lo recomiendo para cualquier empresa grande."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CG</div>
+          <div>
+            <div class="author-name">Carlos González</div>
+            <div class="author-role">Facilities Manager, Edificio Corporativo Norte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contacto">
+    <div class="contact-inner">
+      <div>
+        <p class="section-label">Contacto</p>
+        <h2 class="section-title">Hablemos de tu <strong>proyecto</strong></h2>
+        <p class="section-desc">Cuéntanos sobre tu operación y te asesoramos sin costo. Enviamos muestras para que evalúes antes de decidir.</p>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <span>📍</span>
+            <div>Av. Industrial 2240, Bogotá, Colombia</div>
+          </div>
+          <div class="contact-info-item">
+            <span>📞</span>
+            <div>+57 601 234 5678<br>Lun–Vie 8am–6pm</div>
+          </div>
+          <div class="contact-info-item">
+            <span>✉️</span>
+            <div>ventas@cleanpro.co</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label>Empresa</label>
+            <input type="text" placeholder="Nombre de tu empresa">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="correo@empresa.com" required>
+        </div>
+        <div class="form-group">
+          <label>Tipo de negocio</label>
+          <select>
+            <option value="">Seleccionar...</option>
+            <option>Hotel / Hospedaje</option>
+            <option>Restaurante / Cocina</option>
+            <option>Clínica / Hospital</option>
+            <option>Industria / Fábrica</option>
+            <option>Empresa / Oficinas</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Describe tu necesidad o solicita muestras..."></textarea>
+        </div>
+        <button class="btn-submit" type="submit">Enviar mensaje →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 CleanPro. Todos los derechos reservados.</p>
+    <p>Hecho con go-agents 🤖</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = '✓ Mensaje enviado';
+      btn.style.background = '#1a4731';
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensaje →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
